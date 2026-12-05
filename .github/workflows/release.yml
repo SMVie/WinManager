@@ -1,0 +1,30 @@
+name: Publish GitHub Release (Binaries Only)
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release files
+        uses: actions/checkout@v4
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: WinManager ${{ github.ref_name }}
+          body: |
+            ## WinManager ${{ github.ref_name }} — Published by SMVie
+
+            - **WinManager-Setup-${{ github.ref_name }}.exe** — Dark-Mode Native Windows Setup Wizard (embedded icon, SHA-256 verification, Desktop & Start Menu shortcuts, clean Windows Uninstall)
+            - **winmanager.exe** — Portable single-file binary (no installation required)
+            - **SHA256SUMS.txt** — Official SHA-256 checksums for integrity verification
+          files: |
+            releases/*.exe
+            releases/SHA256SUMS.txt
