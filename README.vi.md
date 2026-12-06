@@ -6,9 +6,9 @@
 
 [English](README.md) · **Tiếng Việt**
 
-[![Latest Release](https://img.shields.io/badge/Version-v5.5.0-0D9488?style=for-the-badge)](https://github.com/SMVie/WinManager/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Version-v6.0.0-0D9488?style=for-the-badge)](https://github.com/SMVie/WinManager/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-1E293B?style=for-the-badge)](#tai-ve--cai-dat)
-[![Portable](https://img.shields.io/badge/Portable-~6.5%20MB%20Single%20File-059669?style=for-the-badge)](#tai-ve--cai-dat)
+[![Portable](https://img.shields.io/badge/Portable-~7.1%20MB%20Single%20File-059669?style=for-the-badge)](#tai-ve--cai-dat)
 [![Publisher](https://img.shields.io/badge/Published%20by-SMVie-334155?style=for-the-badge)](https://github.com/SMVie/WinManager)
 
 [Tải bản Cài đặt (Setup)](https://github.com/SMVie/WinManager/releases/latest) · [Tải bản Portable](https://github.com/SMVie/WinManager/releases/latest) · [Tính năng nổi bật](#tinh-nang-noi-bat) · [Bảo mật & An toàn](#cam-ket-bao-mat--an-toan)
@@ -25,7 +25,7 @@
 
 | Tiêu chí | Phần mềm tối ưu truyền thống | **WinManager (SMVie)** |
 | :--- | :--- | :--- |
-| **Dung lượng & Công nghệ** | 200 – 500 MB (nhiều service chạy nền) | **~6.5 MB** file đơn lẻ Native, mở tức thì |
+| **Dung lượng & Công nghệ** | 200 – 500 MB (nhiều service chạy nền) | **~7.1 MB** file đơn lẻ Native, mở tức thì |
 | **Tài nguyên khi rảnh** | Tốn 150–400 MB RAM + nhiều tiến trình nền | **0% tải CPU nền**, không quảng cáo, không telemetry |
 | **Tính minh bạch** | Hay báo lỗi ảo để ép mua bản quyền | **100% dữ liệu thực**, có **Dry-Run Preview** trước khi xóa |
 | **An toàn & Hoàn tác** | Xóa thẳng khó khôi phục | **Recycle Bin**, **Symlink Guard**, **1-Click Rollback**, **Restore Point** |
@@ -37,7 +37,7 @@
 ## Tải về & Cài đặt
 
 ### Cách 1: Bản Cài đặt Windows Setup *(Khuyên dùng)*
-1. Tải file **[WinManager-Setup-v5.5.0.exe](releases/WinManager-Setup-v5.5.0.exe)** (hoặc từ trang [GitHub Releases](https://github.com/SMVie/WinManager/releases/latest)).
+1. Tải file **[WinManager-Setup-v6.0.0.exe](releases/WinManager-Setup-v6.0.0.exe)** (hoặc từ trang [GitHub Releases](https://github.com/SMVie/WinManager/releases/latest)).
 2. Nhấp đúp để mở trình cài đặt **Dark-Mode GUI Setup Wizard**:
    - Chọn thư mục cài đặt (mặc định `%LOCALAPPDATA%\Programs\WinManager`).
    - Tự động **xác minh mã băm SHA-256** sau khi giải nén.
@@ -63,7 +63,7 @@
   - Tự động lọc file Temp cũ hơn **24 giờ** để không ảnh hưởng ứng dụng đang mở.
   - Dọn cache trình duyệt *(Chrome, Edge, Firefox, Brave — bảo toàn 100% mật khẩu & cookie)*, ứng dụng Chat/Electron, GPU Shader, Explorer Thumbnails, Windows Update, WinSxS DISM và bộ nhớ đệm lập trình cũ (`node_modules`, Rust `target/`, Cargo/pip/npm).
   - Tự động sắp xếp mục rác nặng nhất lên đầu, ẩn mục rỗng (`0 B`), có **Dry-Run Preview**, cảnh báo ứng dụng đang mở, **Symlink/Junction Guard** và **Exclusion Whitelist**.
-- **Space Radar**: Quét nhanh các thư mục nặng và file cũ dung lượng lớn, dọn an toàn vào **Windows Recycle Bin** (khôi phục bất cứ lúc nào).
+- **Space Radar & Tìm File Trùng Lặp (SHA-256)**: Quét nhanh thư mục nặng, file cũ dung lượng lớn và file trùng lặp chính xác 3 tầng SHA-256 (tích hợp **File Locksmith `Locks?`** soi tiến trình khóa file), dọn an toàn vào **Windows Recycle Bin**.
 
 ### 3. System Optimizer — Tối ưu phần cứng, Driver Manager & Quản lý Ứng dụng
 - **15 Tinh chỉnh thích ứng cấu hình máy** *(tự nhận diện Laptop/Desktop, SSD/HDD, dung lượng RAM)*:
@@ -77,16 +77,20 @@
 - **Smart App Uninstaller & Deep Leftover Cleaner**:
   - Hiển thị **Tần suất sử dụng thực** (*Frequent / Occasional / Rarely Used*) và **Dung lượng chiếm dụng**, hỗ trợ lọc & sắp xếp nhanh + gỡ hàng loạt (**Multi-select**).
   - **Chờ gỡ cài đặt xong hoàn toàn** (theo dõi cả tiến trình con tách rời và xác minh Registry) rồi mới quét sâu file/thư mục sót lại ở 6 vị trí (`Install Folder`, `AppData Roaming/Local`, `ProgramData`, `Program Files`, `Start Menu`) và đưa an toàn vào **Recycle Bin**.
-- **Disk Defrag & TRIM Analyzer**, **Startup Manager**, **DNS Benchmark trực tiếp**, và **Safe Windows Debloater**.
+- **Tối ưu trình duyệt tự động (7 trình duyệt)**: Tự động tối ưu **Chrome, Edge, Brave, Cốc Cốc, Firefox, Opera/GX & Vivaldi** qua Win32 HKCU Policy (tắt chạy ngầm, bật Memory Saver/Sleeping Tabs, giới hạn dung lượng cache, giảm telemetry — có 1-Click Rollback), giải phóng RAM trình duyệt không đóng tab và **Auto Browser Guard**.
+- **Gaming & Focus Mode Booster & Autoruns-Lite**: Tăng tốc theo phiên (High Performance + Windows **EcoQoS** Efficiency Mode, 1-click khôi phục) kèm trình quản lý Dịch vụ bên thứ 3, Scheduled Tasks và chuyển Menu chuột phải Win11 Classic.
+- **Disk Defrag & TRIM Analyzer**, **Startup Manager**, **DNS Benchmark song song**, **Safe Windows Debloater**, và bảng lệnh nhanh **`Ctrl+K` Command Palette**.
 
 ### 4. Security Audit & Live Network Firewall Control
 - **Kiểm toán & Gia cố bảo mật 1-Click**: Kiểm tra Windows Defender, Firewall, UAC, SMBv1, RDP/NLA, BitLocker, Privacy và mục khởi động đáng ngờ.
-- **Giám sát mạng & Tường lửa chủ động**:
-  - Xác thực chữ ký số **Authenticode** (`Signed` / `UNSIGNED`) và tự động chấm điểm rủi ro (`HIGH RISK / MEDIUM / SAFE`) đối với các kết nối TCP ra ngoài.
+- **Hosts Ad / Tracker / Malware Shield**: Chặn quảng cáo, tracker & malware cấp hệ thống bằng danh sách mã nguồn mở uy tín (HaGeZi Light / StevenBlack Unified) với **0% CPU nền**, tự sao lưu `hosts.winmanager.bak`, Custom Allowlist và 1-click khôi phục.
+- **Giám sát mạng Native & Tường lửa chủ động**:
+  - Dùng Win32 **`GetExtendedTcpTable`** + bộ đệm chữ ký số **Authenticode** (`Signed` / `UNSIGNED`) và tự động chấm điểm rủi ro (`HIGH RISK / MEDIUM / SAFE`) nhanh gấp 5x–10x.
   - Hành động tức thì qua hộp thoại xác nhận: **Reveal** (mở thư mục `.exe`), **Block IP**, **Block App** trên Windows Firewall, **Kill Process**, và danh sách **Active Firewall Blocklist (1-Click Unblock)** với khóa bảo vệ tuyệt đối các tiến trình nhân Windows.
 
 ### 5. Diagnostics & Deep Auto-Repair
 - **11 Công cụ tự động sửa lỗi chuyên sâu**: SFC, DISM RestoreHealth, Reset Windows Update, Sửa Microsoft Store & WinGet, Reset Mạng/Winsock/DNS, Sửa Audio & Print Spooler, Khôi phục Explorer & Icon Cache, Sửa WMI & Đồng bộ giờ hệ thống.
+- **Battery & NVMe Health Lab + BSOD Minidump Analyzer**: Đo độ chai pin, chu kỳ sạc, thông số S.M.A.R.T. NVMe và phân tích `C:\Windows\Minidump\*.dmp` chỉ ra driver gây màn hình xanh (BSOD).
 - **Hardware Audit**: Kiểm tra tần số quét màn hình (Hz), cấu hình kênh RAM, HAGS, Game Mode và Pagefile.
 
 ### 6. Tự động cập nhật & Tiện ích cài đặt
